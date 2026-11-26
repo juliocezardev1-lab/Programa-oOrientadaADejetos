@@ -1,0 +1,17 @@
+plugins { id 'application' }
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+dependencies {
+    implementation project(':core')
+    implementation 'org.json:json:20240303'
+}
+application { mainClass = 'br.com.passeescolar.server.PasseServer' }
+
+tasks.register('integrationTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'br.com.passeescolar.server.EngineChecks'
+}

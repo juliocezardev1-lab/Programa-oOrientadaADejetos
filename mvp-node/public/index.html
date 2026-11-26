@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programação Orientada a Dejetos 💩</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><strong class="brand">Programação Orientada a Dejetos 💩</strong><p>Autorizações de saída de sala</p></div>
+    <div id="account" hidden><span id="account-name"></span><button id="logout" class="secondary">Sair</button></div>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section id="login-panel" class="card login" hidden>
+      <p class="eyebrow">ACESSO DA EQUIPE</p><h1>Entrar no sistema</h1>
+      <form id="login-form">
+        <label>Login<input name="login" autocomplete="username" required maxlength="80"></label>
+        <label>Senha<input name="senha" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="hint">Contas fictícias <code>professor</code>, <code>professor2</code>, <code>inspetor</code> e <code>pedagogia</code>.</p>
+      <p class="hint">Senha de demonstração <code>Teste123!2026</code>.</p>
+    </section>
+    <div id="application" hidden>
+      <nav aria-label="Navegação do sistema">
+        <button data-page="active">Saídas Ativas</button>
+        <button data-page="issue" id="issue-nav" class="secondary">Nova autorização</button>
+        <button data-page="history" class="secondary">Histórico</button>
+        <button data-page="breaks" id="breaks-nav" class="secondary">Recreios</button>
+      </nav>
+      <section id="active" class="page">
+        <div class="section-head"><div><p class="eyebrow">CONSULTA DO INSPETOR</p><h1>Saídas Ativas</h1><p>Busque o aluno pelo nome ou turma e registre a movimentação.</p></div><button id="refresh" class="secondary">Atualizar</button></div>
+        <div class="card filters">
+          <label>Nome, matrícula ou turma<input id="search" type="search" placeholder="Digite para buscar" maxlength="100"></label>
+          <label>Turma<select id="class-filter"><option value="">Todas as turmas</option></select></label>
+        </div>
+        <p id="active-count" class="hint"></p>
+        <div id="active-results" class="cards" aria-live="polite"></div>
+        <div class="pagination"><button id="active-previous" class="secondary">Anterior</button><span id="active-page"></span><button id="active-next" class="secondary">Próxima</button></div>
+        <p class="hint" id="thresholds">Consulta atualizada a cada cinco segundos. Atenção a partir de 10 minutos e alerta crítico a partir de 15 minutos.</p>
+      </section>
+      <section id="issue" class="page" hidden>
+        <p class="eyebrow">PROFESSOR</p><h1>Nova autorização</h1>
+        <form id="issue-form" class="card form-card">
+          <p id="issuer"></p>
+          <label>Aluno e turma<select name="aluno_id" id="student" required></select></label>
+          <label>Destino<select name="destino_id" id="destination" required></select></label>
+          <label id="other-label" hidden>Qual destino?<input name="detalhe_destino" id="other-destination" maxlength="120" placeholder="Descreva o local"></label>
+          <p class="hint">A autorização começa pendente. Data e horário são registrados pelo servidor. O inspetor valida a saída e registra o retorno no painel.</p>
+          <button type="submit">Emitir autorização</button>
+        </form>
+      </section>
+      <section id="history" class="page" hidden>
+        <p class="eyebrow">REGISTROS DA EQUIPE</p><h1>Histórico de autorizações</h1>
+        <form id="history-form" class="card filters">
+          <label>Nome ou turma<input name="busca" type="search" maxlength="100"></label>
+          <label>Status<select name="status"><option value="">Todos</option><option>PENDENTE</option><option>EM_ANDAMENTO</option><option>FINALIZADA</option><option>EXPIRADA</option></select></label>
+          <label>Desde<input name="de" type="date"></label><label>Até<input name="ate" type="date"></label>
+          <button type="submit">Consultar</button>
+        </form>
+        <div class="card table-wrap"><table><thead><tr><th>Aluno</th><th>Turma</th><th>Professor</th><th>Destino</th><th>Status</th><th>Solicitação</th><th>Saída</th><th>Retorno</th></tr></thead><tbody id="history-results"></tbody></table></div>
+        <div class="pagination"><button id="previous" class="secondary">Anterior</button><span id="history-count"></span><button id="next" class="secondary">Próxima</button></div>
+      </section>
+      <section id="breaks" class="page" hidden>
+        <p class="eyebrow">EQUIPE PEDAGÓGICA</p><h1>Recreio alternado</h1>
+        <p>Defina os horários reais por turma. O fuso é America/Sao_Paulo. O início está incluído e o fim está excluído do bloqueio.</p>
+        <form id="break-form" class="card filters">
+          <label>Turma<select name="turma_id" id="break-class"><option value="">Todas as turmas</option></select></label>
+          <label>Dia<select name="dia_semana"><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="7">Domingo</option></select></label>
+          <label>Início<input name="inicio" type="time" required></label><label>Fim<input name="fim" type="time" required></label>
+          <button type="submit">Cadastrar intervalo</button>
+        </form>
+        <p class="hint">O seed contém horários fictícios para testar o bloqueio.</p>
+        <div id="break-results" class="cards"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
